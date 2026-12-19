@@ -1,0 +1,16 @@
+{
+  "name": "solar-web",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "shared-ui",
+    "public-website"
+  ],
+  "scripts": {
+    "start": "npm run dev --workspace public-website",
+    "build": "npm run build --workspace public-website"
+  },
+  "dependencies": {
+    "solar-website": "file:.."
+  }
+}
