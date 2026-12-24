@@ -1,4 +1,4 @@
-# Suryam Energy public website (MERN)
+# Surya Sakti public website (MERN)
 
 MongoDB + Express + React (Vite) + Node.
 

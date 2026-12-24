@@ -7,12 +7,20 @@ import EnquiryForm from "../components/EnquiryForm.jsx";
 import OfferPopup from "../components/OfferPopup.jsx";
 import InstallBanner from "../components/InstallBanner.jsx";
 
+const SERVICE_IMAGES = {
+  "solar-panels": { src: "solar-panels-closeup.png", alt: "Blue solar panels under a bright sky" },
+  "solar-batteries": { src: "rooftop-solar-sunset.png", alt: "Solar panels providing power for a home" },
+  "smart-air-conditioning": { src: "solar-powered-homes.png", alt: "Homes with rooftop solar systems" },
+  "hot-water": { src: "solar-panels-field.png", alt: "Solar panels installed in a green field" },
+  "led-lighting": { src: "residential-rooftop-solar.png", alt: "Solar panels on a residential roof" },
+};
+
 export default function Home() {
   const { data, loading, error, reload } = usePages("all");
   const formRef = useRef(null);
 
   useEffect(() => {
-    document.title = "Suryam Energy | Solar and energy saving solutions";
+    document.title = "Surya Sakti | Solar and energy saving solutions";
   }, []);
 
   const goToForm = () => formRef.current && formRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -31,6 +39,7 @@ export default function Home() {
         subheading={home.banner.subheading}
         buttonText={home.banner.buttonText}
         onButton={goToForm}
+        imageSrc="/images/solar-panels-sun.png"
       />
 
       <section className="container">
@@ -45,7 +54,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="stats-band">
+      <section className="stats-band stats-photo">
         <div className="container stats">
           {home.stats.map((s) => (
             <div key={s.label}>
@@ -60,18 +69,24 @@ export default function Home() {
         <section className="container">
           <h2 className="section-title">Our services</h2>
           <div className="grid grid-3">
-            {services.items.map((s) => (
-              <Link to="/services" className="card card-link" key={s.slug}>
-                <h3>{s.name}</h3>
-                <p>{s.tagline}</p>
-                <span className="more">Learn more &rarr;</span>
-              </Link>
-            ))}
+            {services.items.map((s) => {
+              const image = SERVICE_IMAGES[s.slug] || SERVICE_IMAGES["solar-panels"];
+              return (
+                <Link to="/services" className="card card-link service-card" key={s.slug}>
+                  <img className="service-card-image" src={"/images/" + image.src} alt={image.alt} loading="lazy" />
+                  <div className="service-card-content">
+                    <h3>{s.name}</h3>
+                    <p>{s.tagline}</p>
+                    <span className="more">Learn more &rarr;</span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
       )}
 
-      <section className="container">
+      <section className="container process-section">
         <h2 className="section-title">How it works</h2>
         <ol className="steps">
           {home.steps.map((s, i) => (

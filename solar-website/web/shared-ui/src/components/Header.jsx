@@ -9,7 +9,6 @@ export default function Header({ brand, links = [], cta }) {
     <header className="sui-header">
       <div className="sui-header-inner">
         <Link to="/" className="sui-brand" onClick={() => setOpen(false)}>
-          <span className="sui-brand-mark" aria-hidden="true" />
           {brand}
         </Link>
 

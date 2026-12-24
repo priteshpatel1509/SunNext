@@ -1,6 +1,6 @@
 // Company details used by the header, footer and forms. Change them here.
 export const SITE = {
-  brand: "Suryam Energy",
+  brand: "Surya Sakti",
   about: "Solar and energy saving solutions for homes, shops and factories. Designed, installed and serviced by our own team.",
   phone: "+91 98765 43210",
   email: "hello@suryamenergy.example",
