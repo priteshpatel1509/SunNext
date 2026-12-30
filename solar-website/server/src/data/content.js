@@ -104,4 +104,29 @@ const services = {
   ],
 };
 
-module.exports = { home, services };
+const rebates = {
+  key: "rebates",
+  title: "Rebates and incentives",
+  banner: {
+    heading: "Make the most of available energy incentives",
+    subheading:
+      "Rebate programs depend on where you live and the equipment you choose. We can help you understand the options and prepare for an assessment.",
+    buttonText: "Check your eligibility",
+  },
+  intro:
+    "Government and utility incentives can change over time and vary by location. Share a few details and our team will help check which current programs may apply to your project.",
+  steps: [
+    { title: "Tell us where you are", text: "Programs are set by local authorities and energy providers, so your area matters." },
+    { title: "Choose your upgrade", text: "Solar, batteries, efficient hot water, cooling and lighting may each have different programs." },
+    { title: "Check the current rules", text: "We will help confirm approved equipment, installer requirements and application timing." },
+    { title: "Prepare your documents", text: "Keep recent energy bills and property-owner approval handy for a formal assessment." },
+  ],
+  checklist: [
+    "Your property is in an area where an active incentive is available.",
+    "You own the property or have permission from its owner to make the upgrade.",
+    "The selected equipment and installer meet the program's current requirements.",
+    "You apply at the right time and provide the documents the program requests.",
+  ],
+};
+
+module.exports = { home, services, rebates };

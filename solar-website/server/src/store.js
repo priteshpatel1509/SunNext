@@ -5,6 +5,7 @@
 const mongoose = require("mongoose");
 const Home = require("./models/Home");
 const Services = require("./models/Services");
+const Rebates = require("./models/Rebates");
 const Enquiry = require("./models/Enquiry");
 const content = require("./data/content");
 
@@ -15,14 +16,17 @@ const dbReady = () => mongoose.connection.readyState === 1;
 async function getPages(which) {
   const wantHome = !which || which === "home";
   const wantServices = !which || which === "services";
+  const wantRebates = !which || which === "rebates";
   const result = {};
 
   if (dbReady()) {
     if (wantHome) result.home = await Home.findOne({ key: "home" }).lean();
     if (wantServices) result.services = await Services.findOne({ key: "services" }).lean();
+    if (wantRebates) result.rebates = await Rebates.findOne({ key: "rebates" }).lean();
   } else {
     if (wantHome) result.home = content.home;
     if (wantServices) result.services = content.services;
+    if (wantRebates) result.rebates = content.rebates;
   }
   return result;
 }
@@ -42,6 +46,7 @@ async function seedIfEmpty() {
   if (!dbReady()) return;
   if (!(await Home.countDocuments())) await Home.create(content.home);
   if (!(await Services.countDocuments())) await Services.create(content.services);
+  if (!(await Rebates.countDocuments())) await Rebates.create(content.rebates);
 }
 
 module.exports = { getPages, saveEnquiry, seedIfEmpty, dbReady };

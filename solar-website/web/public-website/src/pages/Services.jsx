@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Button, Dialog, Table } from "shared-ui";
 import usePages from "../hooks/usePages.js";
 import PageState from "../components/PageState.jsx";
@@ -62,6 +63,9 @@ export default function Services() {
               </div>
               <div className="service-text">
                 <h3>{s.name}</h3>
+                <Link className="service-detail-link" to={"/services/" + s.slug}>
+                  Explore {s.name.toLowerCase()} details
+                </Link>
                 <p className="tagline">{s.tagline}</p>
                 <p>{s.description}</p>
                 <ul className="ticks">

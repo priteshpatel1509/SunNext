@@ -3,13 +3,14 @@ const { getPages, saveEnquiry } = require("../store");
 
 const router = express.Router();
 
-// GET /api/public/pages            -> { home, services }
-// GET /api/public/pages?page=home  -> { home }
+// GET /api/public/pages                 -> { home, services, rebates }
+// GET /api/public/pages?page=home       -> { home }
+// GET /api/public/pages?page=rebates    -> { rebates }
 router.get("/pages", async (req, res, next) => {
   try {
     const { page } = req.query;
-    if (page && !["home", "services"].includes(page)) {
-      return res.status(400).json({ message: "Unknown page. Use home or services." });
+    if (page && !["home", "services", "rebates"].includes(page)) {
+      return res.status(400).json({ message: "Unknown page. Use home, services, or rebates." });
     }
     res.json(await getPages(page));
   } catch (err) {

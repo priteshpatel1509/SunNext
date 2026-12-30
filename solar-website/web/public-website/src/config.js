@@ -11,6 +11,8 @@ export const SITE = {
 export const NAV = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
+  { to: "/rebates", label: "Rebates" },
+  { to: "/eligibility", label: "Check eligibility" },
 ];
 
 // In development Vite forwards /api to the Express server (see vite.config.js).

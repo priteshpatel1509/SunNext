@@ -72,7 +72,7 @@ export default function Home() {
             {services.items.map((s) => {
               const image = SERVICE_IMAGES[s.slug] || SERVICE_IMAGES["solar-panels"];
               return (
-                <Link to="/services" className="card card-link service-card" key={s.slug}>
+                <Link to={"/services/" + s.slug} className="card card-link service-card" key={s.slug}>
                   <img className="service-card-image" src={"/images/" + image.src} alt={image.alt} loading="lazy" />
                   <div className="service-card-content">
                     <h3>{s.name}</h3>

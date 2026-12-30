@@ -4,6 +4,9 @@ import { Header, Footer } from "shared-ui";
 import { SITE, NAV } from "./config.js";
 import Home from "./pages/Home.jsx";
 import Services from "./pages/Services.jsx";
+import ServiceDetail from "./pages/ServiceDetail.jsx";
+import Rebates from "./pages/Rebates.jsx";
+import Eligibility from "./pages/Eligibility.jsx";
 
 function NotFound() {
   return (
@@ -30,6 +33,9 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/services/:slug" element={<ServiceDetail />} />
+          <Route path="/rebates" element={<Rebates />} />
+          <Route path="/eligibility" element={<Eligibility />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

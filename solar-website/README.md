@@ -7,7 +7,7 @@ MongoDB + Express + React (Vite) + Node.
 ```
 server/                     Express API + MongoDB models
 web/shared-ui/              Header, Footer, Button, Input, Table, Dialog, LoginGuard, API helper, JWT helper
-web/public-website/         The public site (Home, Services)
+web/public-website/         The public site (Home, Services, Rebate and Eligibility)
 ```
 
 ## Run it
@@ -29,7 +29,7 @@ To use MongoDB, start it locally (or put an Atlas link in `server/.env` as `MONG
 | Method | Address | What it does |
 |---|---|---|
 | GET | /api/health | `{ status: "ok" }` |
-| GET | /api/public/pages | Home + Services content (add `?page=home` or `?page=services`) |
+| GET | /api/public/pages | Home + Services + Rebates content (add `?page=home`, `?page=services` or `?page=rebates`) |
 | POST | /api/public/enquiries | Saves an enquiry. Errors come back as `{ message: "..." }` |
 
 ## Test checklist (Week 1)
@@ -42,6 +42,7 @@ Do each on a phone-width window (about 390 px) and on desktop.
 - Offer pop-up appears 30 seconds after Home loads (once per browser session).
 - Install bar appears after scrolling down on Home; the X hides it.
 - Services: five services show; "Enquire" opens a pop-up with that service pre-selected; Escape or the X closes it; table shows on desktop and as cards on phone.
+- Week 2: each service has a detail page; Rebates explains program checks; the eligibility form validates contact/location details and submits a review request.
 - Menu button works on phone; unknown address shows "Page not found".
 
 ## Push to GitHub (Task 10)

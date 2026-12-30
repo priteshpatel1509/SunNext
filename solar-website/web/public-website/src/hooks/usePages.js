@@ -3,7 +3,7 @@ import { api } from "../api.js";
 
 // Loads page content from the API.
 //   usePages("services") -> data is the services document
-//   usePages("all")      -> data is { home, services }
+//   usePages("all")      -> data is { home, services, rebates }
 // Returns { data, loading, error, reload } so the page can show all three states.
 export default function usePages(page) {
   const [state, setState] = useState({ data: null, loading: true, error: "" });
